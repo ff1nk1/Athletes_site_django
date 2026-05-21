@@ -1,0 +1,18 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+<h1>Удаление статьи</h1>
+
+<p>Вы уверены, что хотите удалить <strong>{{ fio }}</strong>?</p>
+
+<hr>
+<h3>Содержимое статьи:</h3>
+<p>{{context}}...</p>
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+    <a href="{% url 'home' %}">Отмена</a>
+</form>
+{% endblock %}

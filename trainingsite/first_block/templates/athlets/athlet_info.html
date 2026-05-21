@@ -1,0 +1,16 @@
+{% extends 'base_menu.html' %}
+{% block content %}
+<body>
+<h2>{{info.fio}}</h2>
+{% if info.photo %}
+<p><img class="img-article-left" src="{{ info.photo.url }}"></p>
+{% endif %}
+<p>{{info.context}}</p>
+
+
+{% if is_author or perms.first_block.change_athletes %}
+<a href="{% url 'edit_post' info.pk %}">Изменить публикацию</a>
+{% endif %}
+
+</body>
+{% endblock %}
