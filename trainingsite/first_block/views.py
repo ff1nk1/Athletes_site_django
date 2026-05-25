@@ -11,6 +11,7 @@ from django.shortcuts import redirect,render
 from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import TemplateView, ListView, DetailView, FormView, UpdateView, DeleteView
+from django.core.cache import cache
 
 from first_block.forms import AddPostForm, UploadFileForm, ContactForm
 from first_block.models import Athletes, Categories, TagPost, UploadFiles
@@ -110,7 +111,7 @@ def athlete_info(request,slug_post):
     athlete_info = {'name':post.fio,'info':post.context,'photo':post.photo}
     return render(request,'athlets/athlet_info.html',context={'info':athlete_info})
 
-class AthleteInfo(LoginRequiredMixin,DataMixin,DetailView):
+class AthleteInfo(DataMixin,DetailView):
     model = Athletes
     template_name = 'athlets/athlet_info.html'
     slug_url_kwarg = 'slug_post'

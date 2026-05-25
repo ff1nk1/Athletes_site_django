@@ -25,9 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-66(hg#5*!ivrug#5g#v*(+-b^wx*_&!hfg4)&4fby=i+*q-44l'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost','*.pythonanywhere.com']
 
 
 # Application definition
@@ -44,8 +44,13 @@ INSTALLED_APPS = [
     "debug_toolbar",
     'users',
     'social_django',
-    'captcha'
+    'captcha',
+    'django.contrib.sites',
+    'django.contrib.sitemaps',
+
 ]
+
+
 
 INTERNAL_IPS = [
     # ...
@@ -67,16 +72,21 @@ SOCIAL_AUTH_PIPELINE = (
 )
 
 MIDDLEWARE = [
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    #"django.middleware.cache.UpdateCacheMiddleware",
     'django.middleware.common.CommonMiddleware',
+    #"django.middleware.cache.FetchFromCacheMiddleware",
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
+#CACHE_MIDDLEWARE_ALIAS = 'default'
+#CACHE_MIDDLEWARE_SECONDS = 10
+#CACHE_MIDDLEWARE_KEY_PREFIX = 'siteathletes'
 ROOT_URLCONF = 'trainingsite.urls'
 
 TEMPLATES = [
@@ -107,21 +117,14 @@ WSGI_APPLICATION = 'trainingsite.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'site_athletes_db',
-        'USER': 'ffink',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',  # Или просто 'db.sqlite3'
+        #'NAME': 'athletes_site_db',
+        'USER': 'postgres',
         'PASSWORD': '1111',
         'HOST': 'localhost',
-        'PORT': 5432,
+        'PORT': '5432',
     }
-   # 'default': {
-    #    'ENGINE': 'django.db.backends.mysql',
-     #   'NAME': 'athletes_site',      # Придумайте название, например 'mydb'
-      #  'USER': 'root',                  # Или ваш пользователь MySQL
-      #  'PASSWORD': '228006',        # Пароль от MySQL
-      #  'HOST': '127.0.0.1',             # или 'localhost'
-       # 'PORT': '3306',
-
 }
 
 
@@ -216,3 +219,12 @@ DEFAULT_USER_IMAGE = MEDIA_URL + 'users/default.png'
 
 SOCIAL_AUTH_GITHUB_KEY = 'Ov23lidDw1LINR9gcXPo'
 SOCIAL_AUTH_GITHUB_SECRET = '18be8213056c8f888b986ee3a19df79b2fb209cd'
+
+SITE_ID = 1
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379",
+    }
+}

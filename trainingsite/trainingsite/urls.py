@@ -18,11 +18,14 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path,include
 from first_block import views
+from first_block.sitemap import PostSiteMap
 from . import settings
 from .general_funcs import error_404_func
 from debug_toolbar.toolbar import debug_toolbar_urls
-
-
+from django.contrib.sitemaps.views import sitemap
+sitemaps = {
+    'posts': PostSiteMap,
+}
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('first_block.urls')),
@@ -31,6 +34,7 @@ urlpatterns = [
     #теперь же всё берётся из нужного нам приложения
     path("social-auth/", include('social_django.urls', namespace="social")),
     path('captcha/', include('captcha.urls')),
+    path('sitemapxml',sitemap,{'sitemaps':sitemaps},name='django.contrib.sitemaps.views.Sitemap'),
 ] +debug_toolbar_urls()
 handler404 = error_404_func
 

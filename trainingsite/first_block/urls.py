@@ -2,9 +2,10 @@ from django.views import View
 
 from . import views
 from django.urls import path
+from django.views.decorators.cache import cache_page
 
 urlpatterns = [
-    path('',views.Main.as_view(),name='home'),
+    path('',views.Main.as_view(),name='home'),#страница будет содержать в кеше 30 секунд и только потом повторно(если нужно) подгружаться из бд(редис)
     path('about/',views.about,name='about'),
     path('contact/',views.ContactFormView.as_view(),name='contact'),
     path('login/',views.login,name='login'),
