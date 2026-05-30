@@ -1,0 +1,30 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.backends import BaseBackend
+from django.core.mail.backends.console import EmailBackend
+
+
+class EmailAuthenticationBackend(BaseBackend):#Зайти в аккаунт по почте
+    def authenticate(self,request,username=None,password=None,**kwargs):
+        user_model = get_user_model()
+        try:
+            user = user_model.objects.get(email=username)
+            if user.check_password(password):
+                return user
+            return None
+        except (user_model.DoesNotExist,user_model.MultipleObjectsReturned):
+            return None
+    def get_user(self, user_id):
+        user_model = get_user_model()
+        try:
+            return user_model.objects.get(pk=user_id)
+        except user_model.DoesNotExist:
+            return None
+
+class ReadableConsoleEmailBackend(EmailBackend):
+    def write_message(self, message):
+        self.stream.write("\n" + "=" * 70 + "\n")
+        self.stream.write(f"TO: {', '.join(message.to)}\n")
+        self.stream.write(f"SUBJECT: {message.subject}\n")
+        self.stream.write("-" * 70 + "\n")
+        self.stream.write(message.body)
+        self.stream.write("\n" + "=" * 70 + "\n")

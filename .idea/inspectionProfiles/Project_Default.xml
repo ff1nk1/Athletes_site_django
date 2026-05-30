@@ -1,0 +1,72 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="argcomplete" />
+          <option value="astroid" />
+          <option value="asyncssh_unofficial" />
+          <option value="attr" />
+          <option value="black" />
+          <option value="bpython" />
+          <option value="brotli" />
+          <option value="brotlicffi" />
+          <option value="chardet" />
+          <option value="clr" />
+          <option value="ConfigParser" />
+          <option value="cryptography" />
+          <option value="curio" />
+          <option value="django_recaptcha" />
+          <option value="docrepr" />
+          <option value="filelock" />
+          <option value="gobject" />
+          <option value="h2" />
+          <option value="HTMLParser" />
+          <option value="ipdb" />
+          <option value="ipykernel" />
+          <option value="ipyparallel" />
+          <option value="ipywidgets" />
+          <option value="isort" />
+          <option value="jnius" />
+          <option value="jupyter_ai" />
+          <option value="jupyter_ai_magics" />
+          <option value="jupyter_client" />
+          <option value="keyring" />
+          <option value="matplotlib" />
+          <option value="nbformat" />
+          <option value="numpy" />
+          <option value="numpydoc" />
+          <option value="oracledb" />
+          <option value="Pillow" />
+          <option value="psycopg_pool" />
+          <option value="py" />
+          <option value="pylibmc" />
+          <option value="pymemcache" />
+          <option value="pyodide" />
+          <option value="PyOpenGL" />
+          <option value="pyOpenSSL" />
+          <option value="pyparsing" />
+          <option value="PyQt4" />
+          <option value="PyQt5" />
+          <option value="PyQt6" />
+          <option value="PySide" />
+          <option value="PySide2" />
+          <option value="PySide6" />
+          <option value="pywatchman" />
+          <option value="sip" />
+          <option value="Sphinx" />
+          <option value="tblib" />
+          <option value="testpath" />
+          <option value="thread" />
+          <option value="transliterate" />
+          <option value="trio" />
+          <option value="typing_extensions" />
+          <option value="urllib3_secure_extra" />
+          <option value="xmlrpclib" />
+          <option value="yapf" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

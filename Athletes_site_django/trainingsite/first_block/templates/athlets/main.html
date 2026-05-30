@@ -1,0 +1,58 @@
+{% extends 'base_menu.html' %}
+{% block content %}
+<h1>{{title}}</h1>
+{% if not user_posts %}
+<a href="{% url 'my_posts' %}">Мои публикации</a>
+{% else %}
+<a href="{% url 'home'%}">На главную</a>
+{% endif %}
+<ul>
+    {% for info in posts %}
+    <div class="post-item"> <!-- Обертка для одного поста -->
+        <p>Категория: {{info.cat.name}}</p>
+
+        {% if info.photo %}
+            <img class="img-article-left-thumb" src="{{info.photo.url}}">
+        {% endif %}
+
+        <h3>{{info.fio}}</h3>
+        <p>{{info.context|linebreaks|truncatewords:40}}</p>
+        {% if info.author %}
+            <h4>Автор статьи: {{info.author}}</h4>
+        {% else %}
+        <h4>Без автора</h4>
+        {% endif %}
+        <!-- 1. Кнопка теперь находится ДО линии -->
+        <a href="{{ info.get_absolute_url }}">
+            <button class="read-post">Читать пост</button>
+        </a>
+
+        <!-- 2. Этот блок заставляет линию встать ПОД кнопкой и фото -->
+        <div style="clear: both;"></div>
+
+        <!-- 3. Теперь линия будет в самом низу поста -->
+        <hr>
+    </div>
+    {% endfor %}
+</ul>
+
+<div class="navigation-bottom">
+    <a href="#menu"> Вернуться к меню </a>
+</div>
+
+{% endblock %}
+
+{% block navigation %}
+    <nav class="list-pages">
+     <ul>
+         {% if paginator.num_pages != 1%}
+
+         {% for p in paginator.page_range %}
+         <li class="page-num">
+             <a href="?page={{ p }}">{{ p }}</a>
+         </li>
+         {% endfor %}
+         {% endif %}
+     </ul>
+</nav>
+{% endblock %}

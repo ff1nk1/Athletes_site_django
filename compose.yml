@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: psgr
+
+    environment:
+      - POSTGRES_DB=${DATABASE_NAME}
+      - POSTGRES_USER=${DATABASE_USERNAME}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - dbnet
+  adminer:
+    image: adminer
+    container_name: adminer
+    links:
+      - "postgres:db"
+    ports:
+      - "8080:8080"
+    networks:
+      - dbnet
+    depends_on:
+      - postgres
+  athletes_site:
+    build: ./Athletes_site_django
+    image: athletes_site
+    container_name: athletes_site
+    restart: always
+    # highlight-start
+    command: "gunicorn -c gunicorn.py trainingsite.wsgi"
+    env_file:
+      - .env
+    links:
+      - "postgres:dbps"
+    networks:
+      - dbnet
+    volumes:
+      # highlight-start
+      - ./Athletes_site_django/trainingsite:/app/www/site_athletes
+      # highlight-end
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    user: root
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-server
+    restart: always
+    networks:
+      - dbnet
+    expose:
+      - 8088
+    ports:
+      - "80:8088"
+    volumes:
+      # highlight-start
+      # Монтируем папку staticfiles, куда Django соберёт все стили
+      - ./Athletes_site_django/trainingsite/staticfiles:/app/www/athletes_site/static
+      # Перепроверяем медиа
+      - ./Athletes_site_django/trainingsite/media:/app/www/athletes_site/media
+      # highlight-end
+      - ./Athletes_site_django/trainingsite/logs:/app/www/athletes_site/logs
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - athletes_site
+
+
+networks:
+  dbnet:
+    driver: bridge
+volumes:
+  postgres-data:
