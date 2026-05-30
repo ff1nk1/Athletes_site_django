@@ -1,0 +1,14 @@
+
+{% if tags %}
+    <div class="tags-wrapper">
+        <p class="tags-title">Теги</p>
+        <div class="tags-container">
+            {% for tag in tags %}
+                <a href="{{ tag.get_absolute_url }}" class="tag-button">
+                    {{ tag.tag }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+

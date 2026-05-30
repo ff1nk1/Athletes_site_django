@@ -1,0 +1,12 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+<title>{{info.title}}</title>
+
+<h2>Информация о нас</h2>
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <p><button type="submit">Отправить</button></p>
+</form>
+{% endblock %}
