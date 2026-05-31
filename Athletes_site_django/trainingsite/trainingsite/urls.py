@@ -32,6 +32,7 @@ urlpatterns = [
     path('users/',include('users.urls',namespace='users')),#функция include позволяет не держать все запросы в модуле с сайтом, она даёт возможность
     #вынести их в тот же блок, чтобы не нарушать целостность и независимость каждого приложения
     #теперь же всё берётся из нужного нам приложения
+    path('api/v1/',include('api.urls')),
     path("social-auth/", include('social_django.urls', namespace="social")),
     path('captcha/', include('captcha.urls')),
     path('sitemapxml',sitemap,{'sitemaps':sitemaps},name='django.contrib.sitemaps.views.Sitemap'),
